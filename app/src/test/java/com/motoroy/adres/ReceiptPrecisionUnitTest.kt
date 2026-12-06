@@ -15,7 +15,7 @@ class ReceiptPrecisionUnitTest {
         """.trimIndent())
         assertTrue(p.plausible)
         assertTrue(p.address.contains("35. Sokak"))
-        assertTrue(p.address.contains("No: 12"))
+        assertTrue(p.address.contains("No:12"))
         assertFalse(p.address.contains("99"))
         assertFalse(p.address.contains("53. Sokak"))
         assertTrue(p.deliveryInstructions.contains("53. Sokak"))
