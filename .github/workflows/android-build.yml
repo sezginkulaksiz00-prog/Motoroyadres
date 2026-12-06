@@ -19,6 +19,8 @@ jobs:
           tar -xJf /tmp/source.tar.xz --strip-components=1
       - name: Apply Sakarya address verification and Maps improvements
         run: python3 .github/scripts/upgrade-v0.3.py
+      - name: Apply receipt address and notes isolation (v0.4)
+        run: python3 .github/scripts/upgrade-v0.4.py
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
@@ -40,6 +42,6 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: MotoRoyAdres-v0.3.0-beta-APK
+          name: MotoRoyAdres-v0.4.0-beta-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
