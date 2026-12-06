@@ -110,6 +110,9 @@ change(activity,
 change(gradle,
        'versionCode = 3\n        versionName = "0.2.0"',
        'versionCode = 4\n        versionName = "0.3.0"', 'bump version')
+change(gradle,
+       'applicationIdSuffix = ".beta"',
+       'applicationIdSuffix = ".beta3"', 'install separately from previous beta')
 s = tests.read_text(encoding='utf-8')
 if 'fun wrongNeighbourhoodRejected' not in s:
     at=s.rfind('}')
