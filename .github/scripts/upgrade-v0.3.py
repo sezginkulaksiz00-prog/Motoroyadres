@@ -23,13 +23,13 @@ change(engine,
     /** Extract the last neighbourhood word and avoid inventing location from instructions. */
     fun neighborhoodFrom(address: String): String? {
         val normalized = fold(address)
-        return Regex("\\b([a-z0-9]+)\\s+(?:mahallesi|mah|mh)\\.?(?![a-z])")
+        return Regex("\\\\b([a-z0-9]+)\\\\s+(?:mahallesi|mah|mh)\\\\.?(?![a-z])")
             .find(normalized)?.groupValues?.getOrNull(1)
     }
     /** Textual descriptions are hints, never verified coordinates. */
     fun landmarkHint(instructions: String): String? {
         val short = instructions.replace(phoneLike, " ").trim().take(120)
-        val cue = Regex("(?iu)\\b(?:karşısı|karsisi|arkası|arkasi|önü|onu|yanı|yani|yakını|yakini|valilik|hastane|okul|cami|market|köprü|kopru|meydan|prefabrik)\\b")
+        val cue = Regex("(?iu)\\\\b(?:karşısı|karsisi|arkası|arkasi|önü|onu|yanı|yani|yakını|yakini|valilik|hastane|okul|cami|market|köprü|kopru|meydan|prefabrik)\\\\b")
         return short.takeIf { cue.containsMatchIn(it) }
     }''', 'district/neighbourhood/landmark')
 change(engine,
